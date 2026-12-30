@@ -1,0 +1,9 @@
+{
+  "name": "faith-mountain-live",
+  "productName": "Faith Mountain Live",
+  "version": "1.2.0",
+  "description": "Simple volunteer livestream app for Faith Mountain Pentecostal Church",
+  "main": "boot.js",
+  "license": "UNLICENSED",
+  "private": true
+}

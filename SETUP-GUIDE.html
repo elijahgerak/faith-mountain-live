@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faith Mountain Live — Setup Guide</title>
+<style>
+  body { font: 17px/1.55 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; background: #f4f1ea; margin: 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 28px 80px; background: #fff; box-shadow: 0 0 30px rgba(0,0,0,.08); }
+  h1 { font-size: 32px; margin: 0 0 4px; color: #1d1b18; }
+  .sub { color: #7a6a45; margin: 0 0 28px; font-weight: 600; }
+  h2 { font-size: 24px; margin: 44px 0 10px; padding-bottom: 6px; border-bottom: 3px solid #c9a227; }
+  h3 { font-size: 19px; margin: 26px 0 6px; }
+  ol, ul { padding-left: 26px; }
+  li { margin: 6px 0; }
+  b.ui { background: #2a2a2a; color: #fff; padding: 1px 8px; border-radius: 6px; font-size: 15px; white-space: nowrap; }
+  code { background: #f0ece2; padding: 1px 6px; border-radius: 4px; font-size: 15px; }
+  .who { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: #c9a227; color: #1d1b18; margin-bottom: 6px; }
+  .who.vol { background: #2e7d4f; color: #fff; }
+  .tip { background: #fff8e1; border-left: 5px solid #c9a227; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+  .warn { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px 14px; margin: 14px 0; border-radius: 4px; }
+  .card { border: 3px solid #1d1b18; border-radius: 14px; padding: 18px 24px; margin-top: 14px; }
+  .card ol { font-size: 19px; }
+  .card li { margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 16px; }
+  td, th { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f4f1ea; }
+  @media print { body { background: #fff; } main { box-shadow: none; padding: 0; } h2 { break-after: avoid; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body><main>
+
+<h1>Faith Mountain Live</h1>
+<p class="sub">Live stream app for Faith Mountain Pentecostal Church · Lakeside, San Diego</p>
+
+<p>This guide has three parts:</p>
+<ol>
+  <li><a href="#install">Installing the app</a>. Do this once on the church iMac.</li>
+  <li><a href="#youtube">Connecting YouTube</a>. Do this once; it takes about 15 minutes.</li>
+  <li><a href="#volunteer">The volunteer card</a>. Print it and keep it next to the computer.</li>
+</ol>
+
+<!-- ============================================================= -->
+<h2 id="install">1. Installing the app</h2>
+<span class="who">Media director · once</span>
+<ol>
+  <li>Double-click <code>FaithMountainLive-mac.zip</code> to unzip it. You will get <b>Faith Mountain Live</b> (the app with the gold icon).</li>
+  <li>Drag <b>Faith Mountain Live</b> into the <b>Applications</b> folder.</li>
+  <li><b>The first time only:</b> in Applications, <b>right-click</b> (or Control-click) the app and choose <b class="ui">Open</b>. Then click <b class="ui">Open</b> again in the box that appears.<br>
+      This is needed because the app is not from the App Store. Every time after that, open it normally from the Dock.</li>
+  <li>If the Mac asks to use the camera or microphone, click <b class="ui">OK</b>.</li>
+  <li>Right-click the app in the Dock and choose <b>Options → Keep in Dock</b>.</li>
+</ol>
+<div class="tip"><b>Works on:</b> macOS 10.13 High Sierra or newer. It was built for the church's 27″ iMac (Late 2015). Plug in the camera (or its capture card) and the sound board's USB or audio interface <i>before</i> opening the app.</div>
+
+<!-- ============================================================= -->
+<h2 id="youtube">2. Connecting YouTube</h2>
+<span class="who">Media director · once</span>
+<p>When the app is signed in to the church channel, it:</p>
+<ul>
+  <li>creates each stream for you with the automatic title (for example, <i>Sunday Morning Service | December 27, 2026 | Faith Mountain Pentecostal Church</i>), the description and the thumbnail;</li>
+  <li>shows the live chat on the left so volunteers can reply and remove messages;</li>
+  <li>ends the YouTube broadcast when <b>End Stream</b> is pressed.</li>
+</ul>
+<p>Google asks every app that does this to have its own "key". Here is how to make one. It's free.</p>
+
+<h3>Step A: Make sure the channel can live stream</h3>
+<ol>
+  <li>Go to <a href="https://studio.youtube.com">studio.youtube.com</a> and sign in with the account that owns the church channel.</li>
+  <li>Click <b>Create → Go live</b>. If YouTube says live streaming needs to be turned on, follow its steps. <b>The first time, this can take up to 24 hours.</b> If you have streamed before, it's already done.</li>
+</ol>
+
+<h3>Step B: Make the app's key in Google Cloud</h3>
+<ol>
+  <li>Go to <a href="https://console.cloud.google.com">console.cloud.google.com</a>. Use the same Google account and accept the terms if asked.</li>
+  <li>At the top, click the project picker and choose <b>New Project</b>. Name it <code>Faith Mountain Live</code> and click <b>Create</b>. Make sure the new project is selected at the top.</li>
+  <li>Open the menu ☰, then <b>APIs &amp; Services → Library</b>. Search for <code>YouTube Data API v3</code>, click it, and click <b class="ui">Enable</b>.</li>
+  <li>Open ☰, then <b>APIs &amp; Services → OAuth consent screen</b>. (Newer screens call this <b>Google Auth Platform</b>.) Click <b>Get started</b> and fill in:
+    <ul>
+      <li>App name: <code>Faith Mountain Live</code></li>
+      <li>Support email: your email</li>
+      <li>Audience: <b>External</b></li>
+      <li>Contact email: your email</li>
+    </ul>
+    Then agree and click <b>Create</b>.</li>
+  <li>Go to <b>Audience</b> (on older screens, the consent screen page itself) and click <b class="ui">Publish app</b>, then confirm, so the status reads <b>In production</b>.
+    <div class="warn">Don't skip this. If the app is left in "Testing", Google signs the app out every 7 days and chat stops working until someone signs in again.</div></li>
+  <li>Go to <b>Clients</b> (or <b>Credentials → Create credentials → OAuth client ID</b>).
+    <ul>
+      <li>Application type: <b>TVs and Limited Input devices</b></li>
+      <li>Name: <code>Faith Mountain Live</code></li>
+    </ul>
+    Click <b>Create</b>. Google shows a <b>Client ID</b> and a <b>Client secret</b>. Keep that page open.<br>
+    <span style="color:#666">(The type <b>Desktop app</b> also works. With it, the app signs in through the web browser instead of with a code.)</span></li>
+</ol>
+
+<h3>Step C: Sign the app in</h3>
+<ol>
+  <li>Open Faith Mountain Live and click the <b class="ui">⚙</b> gear at the top right. <b>YouTube</b> is already open; click <b class="ui">Connect YouTube</b>.</li>
+  <li>Paste the <b>Client ID</b> and the <b>Client Secret</b>, then click <b class="ui">Continue</b>.</li>
+  <li>The app shows a web address and a short code. On your phone or any computer, open that address (<code>google.com/device</code>) and type in the code.</li>
+  <li>Choose the Google account. <b>If it asks you to pick a channel or brand account, pick the church channel.</b></li>
+  <li>Google may say <i>"Google hasn't verified this app."</i> That's expected: it's your own app. Click <b>Advanced</b>, then <b>Go to Faith Mountain Live</b>, then <b>Continue</b> or <b>Allow</b>.</li>
+  <li>The app now shows the channel name with <b>Connected</b>. You're done. The app stays signed in.</li>
+</ol>
+
+<h3>Backup: stream key</h3>
+<p>If the sign-in ever stops working on a Sunday, the app can still stream with a <b>stream key</b>, though without chat, automatic titles or the Public / Unlisted / Private switch.</p>
+<ol>
+  <li>In YouTube Studio go to <b>Create → Go live → Stream</b> and copy the <b>Stream key</b>.</li>
+  <li>In the app, click the <b>⚙</b> gear, then <b>YouTube</b>. Next to <b>Stream key</b>, click <b>Add</b>, paste the key and click <b>Save</b>.</li>
+</ol>
+<p>When YouTube is signed in, the app uses the sign-in and keeps the key only as a backup. It's a good idea to save the key too.</p>
+
+<!-- ============================================================= -->
+<h2 id="volunteer">3. Volunteer card</h2>
+<span class="who vol">Print this · keep it by the computer</span>
+<div class="card">
+  <h3 style="margin-top:4px">Running the live stream</h3>
+  <ol>
+    <li><b>Open</b> Faith Mountain Live from the Dock.</li>
+    <li><b>Check the picture</b> in the middle. That's exactly what viewers will see.</li>
+    <li><b>Check the sound:</b> the green bars under <b>SOUND</b> should move when someone talks into a mic.</li>
+    <li>Press the big green <b class="ui">GO LIVE</b> button, then <b class="ui">GO LIVE NOW</b>. The title and date are filled in for you.
+      <br>It always starts on the "Livestream will begin shortly" screen. When service begins, tap <b>Starting Soon</b> on the right (it says “Tap to remove”) to switch to the camera.</li>
+    <li><b>Someone comes to the pulpit?</b> Tap their name under <b>Name on Screen</b>. It shows for 10 seconds, then goes away by itself.</li>
+    <li><b>Offering time?</b> Tap <b>Give (Vanco)</b>. Tap it again to go back to the camera.</li>
+    <li><b>Chat (left side):</b> click <b>Reply</b> on a message, type, and press <b>Send</b>.</li>
+    <li><b>CAMERA</b> button: fades the picture to the church logo and back. <b>SOUND</b> button: fades the sound out and back in, smoothly.</li>
+    <li>At the end, tap <b>Ending Soon</b> and wait a moment. Then press <b class="ui">END STREAM</b>, and press <b>END STREAM</b> again to confirm. The picture and sound fade to black, then the stream ends by itself after a few seconds.</li>
+  </ol>
+  <p style="margin-bottom:4px"><b>Something wrong?</b> Read the warning bar over the picture; it says what to do. If the internet drops, the app reconnects by itself. Don't close it.</p>
+</div>
+
+<!-- ============================================================= -->
+<h2>Good to know</h2>
+<table>
+  <tr><th style="width:32%">Topic</th><th>How it works</th></tr>
+  <tr><td>Picture quality</td><td>The app streams at 1080p, 30 fps. 60 fps is in <b>⚙ → Video</b>, but many capture cards can't keep it smooth on an older Mac. If the internet slows down, it lowers the bitrate by itself and brings it back up later. If this Mac can't encode high resolutions smoothly, it stays at 1080p30. It uses 1080p unless you pick 1440p or 4K in <b>⚙ → Video</b>.</td></tr>
+  <tr><td>Sound quality</td><td>Stereo at 48 kHz, 320 kbps AAC. No noise suppression, echo cancellation or automatic volume; the sound board's mix goes out exactly as it is.</td></tr>
+  <tr><td>Automatic titles</td><td>
+    <ul>
+      <li>Sunday before 2 pm is the <i>Sunday Morning Service</i>; after that, <i>Sunday Evening Service</i>.</li>
+      <li>Other days follow the weekday (for example, <i>Wednesday Night Service</i>).</li>
+      <li>Easter, Good Friday, Palm Sunday, Pentecost, Christmas, New Year's, Mother's Day, Father's Day and Thanksgiving are named automatically.</li>
+      <li>For a special event, click the title at the top. The change lasts for that day only, and <b>Back to automatic</b> undoes it.</li>
+      <li>Click <b>Description</b> under the title to change it. Turn on <b>Use for every stream</b> to keep it for all future streams.</li>
+      <li>Changes made while live are sent to YouTube right away.</li>
+    </ul></td></tr>
+  <tr><td>Who can watch</td><td>The <b>Public · Unlisted · Private</b> switch at the top sets who can see the stream. It can be changed any time, even while live. Unlisted means only people with the link can watch.</td></tr>
+  <tr><td>Names list</td><td>Click the <b>✎</b> pencil next to a name to change or delete just that name, or to move it between <b>Our Church</b> and <b>Guests</b>. Use <b>Add</b> for a new one. A second line, such as "Guest Speaker", is optional.</td></tr>
+  <tr><td>Camera</td><td>If the warning says the camera is busy, another app (like OBS or Zoom) is using it. Quit that app, then pick the camera again under the picture. If the picture stops, the app restarts the camera by itself.</td></tr>
+  <tr><td>Lip sync</td><td>If mouths move after the words are heard, raise <b>⚙ → Video → Lip sync</b> to 60–120 ms.</td></tr>
+  <tr><td>Daily YouTube limit</td><td>Google allows each app a set amount of YouTube activity per day. A normal Sunday (morning and evening) fits easily. The app reads chat more slowly as that limit gets close. If chat ever pauses, the stream itself keeps going.</td></tr>
+  <tr><td>Logs</td><td>For troubleshooting, open <b>⚙ → About → Log files</b> (or the <b>Help → Show Log Files</b> menu).</td></tr>
+</table>
+
+</main></body>
+</html>

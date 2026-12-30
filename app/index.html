@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; connect-src 'self' data: blob:">
+<title>Faith Mountain Live</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="assets/logo-mark.png" alt="">
+  <div class="title-block">
+    <button class="tline" id="titleLine" title="Change the title">
+      <span class="auto-badge" id="titleBadge">AUTO</span>
+      <span class="title-text" id="titleText">…</span>
+      <span class="pencil" data-icon="edit"></span>
+    </button>
+    <button class="dline" id="descLine" title="Change the description">
+      <span class="desc-text" id="descText">…</span>
+      <span class="pencil" data-icon="edit"></span>
+    </button>
+  </div>
+  <div class="seg privacy" id="privacySeg" data-v="public">
+    <span class="seg-thumb"></span>
+    <button data-v="public"><span data-icon="globe"></span>Public</button>
+    <button data-v="unlisted"><span data-icon="link"></span>Unlisted</button>
+    <button data-v="private"><span data-icon="lock"></span>Private</button>
+  </div>
+  <div class="status-pill off" id="statusPill"><span class="dot"></span><span id="statusText">OFF AIR</span></div>
+  <button class="yt-chip" id="ytChip"><span data-icon="youtube"></span><span id="ytChipText">YouTube</span></button>
+  <button class="icon-btn" id="settingsBtn" title="Settings"><span data-icon="gear"></span></button>
+</header>
+
+<main class="layout">
+  <!-- LEFT: live chat -->
+  <section class="panel chat-panel">
+    <div class="panel-head"><span data-icon="chat"></span>Live Chat<span class="chat-state" id="chatState"></span></div>
+    <div class="chat-list" id="chatList">
+      <div class="chat-empty" id="chatEmpty"></div>
+    </div>
+    <button class="new-msgs" id="newMsgsBtn" hidden>↓ New messages</button>
+    <div class="composer">
+      <div class="replying" id="replyingTo" hidden></div>
+      <div class="composer-row">
+        <textarea id="chatInput" rows="2" maxlength="200" placeholder="Type a message to the chat…"></textarea>
+        <button class="btn send" id="chatSendBtn"><span data-icon="send"></span>Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTER: the program picture + big buttons -->
+  <section class="center">
+    <div class="preview-area" id="previewArea">
+      <div class="preview-frame" id="previewFrame">
+        <canvas id="program" width="1920" height="1080"></canvas>
+        <div class="preview-live" id="previewLive" hidden>● LIVE</div>
+        <div class="warn-banner" id="warnBanner" hidden></div>
+      </div>
+    </div>
+
+    <div class="deck">
+      <button class="big golive" id="goLiveBtn">
+        <span class="big-icon" data-icon="broadcast"></span>
+        <span class="big-main" id="goLiveMain">GO LIVE</span>
+      </button>
+      <button class="big toggle on" id="cameraBtn">
+        <span class="big-icon" data-icon="camera" id="cameraIcon"></span>
+        <span class="big-main" id="cameraMain">CAMERA ON</span>
+      </button>
+      <button class="big toggle on" id="soundBtn">
+        <span class="big-icon" data-icon="mic" id="soundIcon"></span>
+        <span class="big-stack">
+          <span class="big-main" id="soundMain">SOUND ON</span>
+          <span class="meter"><span class="meter-row"><i>L</i><span class="bar"><span id="meterL"></span></span></span><span class="meter-row"><i>R</i><span class="bar"><span id="meterR"></span></span></span></span>
+        </span>
+      </button>
+
+      <div class="card health" id="health">
+        <div class="card-label">Stream</div>
+        <div class="health-row"><span class="hdot" id="hInternet"></span><span id="hInternetText">Internet</span></div>
+        <div class="health-row"><span class="hdot" id="hQuality"></span><span id="hQualityText">Quality</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label"><span data-icon="camera"></span>Camera</div>
+        <select id="cameraSelect"></select>
+      </div>
+      <div class="card">
+        <div class="card-label"><span data-icon="mic"></span>Sound</div>
+        <div class="card-row">
+          <select id="micSelect"></select>
+          <button class="icon-btn small" id="listenBtn" title="Listen on headphones"><span data-icon="headphones"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: full screens + names -->
+  <section class="panel right-panel">
+    <div class="panel-head"><span data-icon="screen"></span>Full Screens</div>
+    <div class="screens" id="screens"></div>
+    <div class="panel-head names-head"><span data-icon="person"></span>Name on Screen
+      <span class="spacer"></span>
+      <button class="btn small" id="addNameBtn"><span data-icon="plus"></span>Add</button>
+    </div>
+    <div class="search"><span data-icon="search"></span><input id="nameSearch" placeholder="Find a name"></div>
+    <div class="names" id="names"></div>
+  </section>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+
+<script src="titles.js"></script>
+<script src="names.js"></script>
+<script src="engine.js"></script>
+<script src="settings-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

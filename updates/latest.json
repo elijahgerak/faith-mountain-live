@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "file": "app-1.2.0.json.gz",
+  "sha256": "e0b8525dda4438b08353b830f928d8316cd1fd8db1d281f5c5a2cf9d089407f7",
+  "size": 3329892,
+  "electron": "26",
+  "date": "2026-12-30T20:19:46.372Z",
+  "notes": "Updates now install by themselves"
+}
